@@ -440,3 +440,6 @@ if hasattr(modeling_auto, "MODEL_FOR_CAUSAL_LM_MAPPING_NAMES"):
 
 ZenithAIVNModel.register_for_auto_class("AutoModel")
 ZenithAIVNForCausalLM.register_for_auto_class("AutoModelForCausalLM")
+```[cite: 18]
+
+Khi đổi xong cả 2 file này, thư mục `zenithaivn` sẽ gọn lại còn `__init__.py`, `configuration_zenithaivn.py` và `modeling_zenithaivn.py`[cite: 17, 18, 19]. Bạn có muốn mình hướng dẫn thêm cách kiểm tra toàn bộ gói sau khi hoàn tất không?
