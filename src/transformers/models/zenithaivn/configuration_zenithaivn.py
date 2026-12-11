@@ -1,37 +1,58 @@
-"""
-Tiện ích đăng ký kiến trúc `zenithaivn` (`ZenithAIVNConfig`, `ZenithAIVNModel`, `ZenithAIVNForCausalLM`)
-vào các bảng ánh xạ Auto (`AutoConfig`, `AutoModel`, `AutoModelForCausalLM`) của `transformers`.
-"""
-
-from typing import Tuple, Type
+from transformers.configuration_utils import PretrainedConfig
 
 
-def register_zenithaivn_in_transformers(
-    config_cls: Type,
-    model_cls: Type,
-    causal_lm_cls: Type,
-    model_type: str = "zenithaivn",
-) -> Tuple[str, str]:
-    """Đăng ký `zenithaivn` vào các Auto class & registry hiện hành của `transformers`."""
-    from transformers import AutoConfig, AutoModel, AutoModelForCausalLM
-    from transformers.models.auto import configuration_auto, modeling_auto
+class ZenithAIVNConfig(PretrainedConfig):
+    model_type = "zenithaivn"
+    keys_to_ignore_at_inference = ["past_key_values"]
 
-    AutoConfig.register(model_type, config_cls, exist_ok=True)
-    AutoModel.register(config_cls, model_cls, exist_ok=True)
-    AutoModelForCausalLM.register(config_cls, causal_lm_cls, exist_ok=True)
+    def __init__(
+        self,
+        vocab_size=151936,
+        hidden_size=1024,
+        intermediate_size=2816,
+        num_hidden_layers=24,
+        num_attention_heads=16,
+        num_key_value_heads=16,
+        hidden_act="silu",
+        max_position_embeddings=32768,
+        initializer_range=0.02,
+        rms_norm_eps=1e-6,
+        use_cache=True,
+        tie_word_embeddings=True,
+        rope_theta=1000000.0,
+        use_sliding_window=False,
+        sliding_window=4096,
+        max_window_layers=21,
+        attention_dropout=0.0,
+        pad_token_id=151643,
+        bos_token_id=151643,
+        eos_token_id=151645,
+        **kwargs,
+    ):
+        self.vocab_size = vocab_size
+        self.max_position_embeddings = max_position_embeddings
+        self.hidden_size = hidden_size
+        self.intermediate_size = intermediate_size
+        self.num_hidden_layers = num_hidden_layers
+        self.num_attention_heads = num_attention_heads
+        self.num_key_value_heads = num_key_value_heads if num_key_value_heads is not None else num_attention_heads
+        self.hidden_act = hidden_act
+        self.initializer_range = initializer_range
+        self.rms_norm_eps = rms_norm_eps
+        self.use_cache = use_cache
+        self.rope_theta = rope_theta
+        self.use_sliding_window = use_sliding_window
+        self.sliding_window = sliding_window
+        self.max_window_layers = max_window_layers
+        self.attention_dropout = attention_dropout
 
-    # Bổ sung trực tiếp vào CONFIG_MAPPING_NAMES nếu tồn tại
-    if hasattr(configuration_auto, "CONFIG_MAPPING_NAMES"):
-        configuration_auto.CONFIG_MAPPING_NAMES[model_type] = "ZenithAIVNConfig"
+        super().__init__(
+            pad_token_id=pad_token_id,
+            bos_token_id=bos_token_id,
+            eos_token_id=eos_token_id,
+            tie_word_embeddings=tie_word_embeddings,
+            **kwargs,
+        )
 
-    # Bổ sung trực tiếp vào MODEL_MAPPING_NAMES & MODEL_FOR_CAUSAL_LM_MAPPING_NAMES nếu tồn tại
-    if hasattr(modeling_auto, "MODEL_MAPPING_NAMES"):
-        modeling_auto.MODEL_MAPPING_NAMES[model_type] = "ZenithAIVNModel"
-    if hasattr(modeling_auto, "MODEL_FOR_CAUSAL_LM_MAPPING_NAMES"):
-        modeling_auto.MODEL_FOR_CAUSAL_LM_MAPPING_NAMES[model_type] = "ZenithAIVNForCausalLM"
 
-    for cls in (model_cls, causal_lm_cls):
-        if hasattr(cls, "register_for_auto_class"):
-            pass
-
-    return model_type, causal_lm_cls.__name__
+__all__ = ["ZenithAIVNConfig"]
