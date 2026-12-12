@@ -12,19 +12,11 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-import warnings
 from typing import TYPE_CHECKING
 
 from ...utils import _LazyModule
 from ...utils.import_utils import define_import_structure
 
-
-warnings.warn(
-    "The `zenthaivn` / `zenithaivn` package is an experimental custom extension developed by the ZenithAIVN Team "
-    "and is not an official upstream Hugging Face Transformers model package; APIs or behavior may change.",
-    UserWarning,
-    stacklevel=2,
-)
 
 if TYPE_CHECKING:
     from .configuration_zenithaivn import *  # noqa: F401,F403
